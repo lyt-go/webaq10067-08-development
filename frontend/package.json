@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test:capture": "esbuild scripts/capture-store.test.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.cache/capture-store.test.mjs && node node_modules/.cache/capture-store.test.mjs && esbuild scripts/collector.test.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.cache/collector.test.mjs && node node_modules/.cache/collector.test.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

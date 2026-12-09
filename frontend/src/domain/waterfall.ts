@@ -1,5 +1,6 @@
 import type { EntryRow } from '@/data/types'
 import { listRows } from '@/data/local-store'
+import { readCaptureStore, summarizeCapture } from '@/data/capture-store'
 
 export const MODULE = 'waterfall'
 export const ENTITY = '加载时序'
@@ -45,6 +46,7 @@ export function validateCrossModule(values: Record<string, string>): string[] {
 }
 
 export function aggregations(rows: EntryRow[]) {
+  const capture = summarizeCapture(readCaptureStore())
   const totalCost = rows.reduce((sum, row) => {
     const cost = parseInt(String(row['耗时毫秒'] || '0'), 10)
     return sum + (isNaN(cost) ? 0 : cost)
@@ -56,6 +58,11 @@ export function aggregations(rows: EntryRow[]) {
   }).length
   const resourceTypes = categorizeResources(rows)
   return {
+    captureSessions: capture.captureSessions,
+    prePauseTransfers: capture.prePauseTransfers,
+    postResumeTransfers: capture.postResumeTransfers,
+    gapExcludedTransfers: capture.gapExcludedTransfers,
+    inFlightObservations: capture.inFlightObservations,
     totalCostMs: totalCost,
     totalCostSec: Math.round(totalCost / 1000 * 100) / 100,
     avgCostMs: rows.length ? Math.round(totalCost / rows.length) : 0,
